@@ -3,7 +3,7 @@
 A course project that combines image analysis and receipt arithmetic to flag receipts that may have been AI-generated or edited. The Gradio demo accepts a receipt photo and shows a verdict, both branch scores, and a short explanation.
 
 - **Pixel branch.** A ConvNeXt-Tiny model scores 384 × 384 crops for visual signs of generation or editing.
-- **Logic branch.** EasyOCR reads English and Indonesian text. A parser extracts item prices, subtotal, tax, and total. A gradient-boosted classifier learns from arithmetic gaps, missing fields, and OCR confidence.
+- **Logic branch.** EasyOCR extracts text and recognition confidence from receipt images. The parser looks for item prices, subtotal, tax, and total when those fields are readable. A gradient-boosted classifier learns from arithmetic gaps, missing fields, and OCR confidence.
 - **Fusion.** A weighted average combines the two scores. The fusion notebook selects the weight and decision threshold on validation receipts before evaluating on the test splits.
 
 ## Run the demo
